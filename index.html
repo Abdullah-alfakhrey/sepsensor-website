@@ -3,174 +3,148 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#081923">
-  <title>SepSensor | Bedside biosensing for sepsis research</title>
-  <meta name="description" content="SepSensor is a Glasgow medtech startup developing a portable research prototype for bedside IL-6 testing. Explore the technology and our progress.">
+  <meta name="theme-color" content="#f7f5ee">
+  <title>SepSensor · A bedside blood test for sepsis research</title>
+  <meta name="description" content="Meet the Glasgow team building a portable IL-6 reader for suspected sepsis. Explore the benchtop prototype, its under-30-minute design goal and the evidence still to build.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="SepSensor | Bedside biosensing for sepsis research">
-  <meta property="og:description" content="A portable biosensor in development for near-patient IL-6 testing.">
-  <meta property="og:url" content="https://abdullah-alfakhrey.github.io/sepsensor-website/">
+  <meta property="og:title" content="SepSensor · Can a blood test keep pace with sepsis?">
+  <meta property="og:description" content="A working benchtop reader and a bedside ambition. Follow SepSensor’s research into near-patient IL-6 testing.">
   <meta property="og:image" content="https://abdullah-alfakhrey.github.io/sepsensor-website/assets/reader-concept.webp">
-  <meta property="og:image:alt" content="Exterior concept image of the SepSensor reader">
+  <meta property="og:image:alt" content="Exterior illustration of the SepSensor reader concept">
+  <meta property="og:url" content="https://abdullah-alfakhrey.github.io/sepsensor-website/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://abdullah-alfakhrey.github.io/sepsensor-website/">
   <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="preload" as="font" type="font/woff" href="assets/type/instrument-serif.woff" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script src="navigation.js" defer></script>
 </head>
 <body id="top">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="#top" aria-label="SepSensor home">
-        <span class="brand-mark" aria-hidden="true"></span><span>SepSensor</span>
-      </a>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="#technology">Technology</a>
-        <a href="#progress">Progress</a>
-        <a href="#team">Team</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="logo" href="#top"><img src="assets/logo.png" alt="SepSensor home" width="1944" height="807"></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" hidden>Menu</button>
+      <nav id="nav" aria-label="Main navigation">
+        <a href="#clinical-need">Clinical need</a><a href="#technology">Technology</a><a href="#progress">Progress</a><a href="#team">Team</a>
       </nav>
-      <a class="button button-outline" href="#contact">Get in touch</a>
+      <a class="button mast-contact" href="#contact">Get in touch</a>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
     <section class="hero" id="prototype" aria-labelledby="hero-title">
+      <div class="hero-photo">
+        <img src="assets/bedside-conversation.webp" width="1536" height="1024" fetchpriority="high" alt="Illustrative scene of a clinician listening to a patient at the bedside">
+      </div>
       <div class="wrap hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow hero-eyebrow">Glasgow-based medtech startup</p>
-          <h1 id="hero-title">Bringing biomarker testing closer to the bedside.</h1>
-          <p class="hero-description">We’re developing a portable biosensor to study near-patient IL-6 testing in sepsis research.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#technology">Explore technology</a>
-            <a class="button button-outline" href="#progress">See our progress</a>
-          </div>
+          <p class="kicker"><span></span> Glasgow · Point-of-care research</p>
+          <h1 id="hero-title">Can a blood test<br>keep pace with <em>sepsis?</em></h1>
+          <p class="standfirst">We’re building a bedside test for IL-6, a marker of inflammation. Our goal is to give emergency teams a result in under 30 minutes while they assess a patient.</p>
+          <div class="actions"><a class="button" href="#technology">Meet the reader</a><a class="text-link" href="#progress">Follow our progress</a></div>
         </div>
-        <figure class="concept">
-          <div class="concept-image">
-            <img src="assets/reader-concept.webp" width="1536" height="1024" alt="Exterior concept of a compact white and teal SepSensor reader with an inset display" fetchpriority="high">
-          </div>
-          <figcaption><span>SepSensor reader concept</span><span>Exterior illustration</span></figcaption>
-        </figure>
+      </div>
+    </section>
+    <div class="fact-band">
+      <dl class="wrap facts">
+        <div><dt>Sample-to-result design target</dt><dd>Under <em>30</em> minutes</dd></div>
+        <div><dt>First biomarker</dt><dd>Interleukin-6</dd></div>
+        <div><dt>Built in Glasgow</dt><dd>Benchtop prototype</dd></div>
+      </dl>
+    </div>
+
+    <section class="section context" id="clinical-need" aria-labelledby="need-title">
+      <div class="wrap context-grid">
+        <div class="need-title">
+          <p class="kicker"><span></span> The clinical need</p>
+          <h2 id="need-title">What’s changing<br><em>in this patient?</em></h2>
+        </div>
+        <div class="context-text">
+          <p class="lead">Sepsis can develop when the body’s response to infection damages its own organs. Early signs can be hard to distinguish from other illnesses.</p>
+          <p>One clue is interleukin-6 (IL-6), a protein involved in inflammation. Researchers have studied it in emergency patients with suspected infection. An IL-6 concentration is one piece of information to interpret alongside observations, blood tests and the patient’s history.</p>
+          <p>In our interviews, clinicians wanted to know how a patient’s measurements change over time. That’s why we’re designing for repeat testing, so a later result can be compared with the first.</p>
+          <div class="sources"><a href="https://www.who.int/news-room/fact-sheets/detail/sepsis">WHO on sepsis</a><a href="https://pubmed.ncbi.nlm.nih.gov/21892899/">Emergency department IL-6 study</a></div>
+        </div>
       </div>
     </section>
 
-    <div class="stage-band">
-      <div class="wrap stage-inner">
-        <span><strong>Development stage</strong> Research prototype</span>
-        <span><strong>Initial biomarker</strong> Interleukin-6 (IL-6)</span>
-        <span><strong>Intended setting</strong> Near-patient testing</span>
-      </div>
-    </div>
-
-    <section class="section technology" id="technology" aria-labelledby="technology-title">
-      <div class="wrap split">
-        <div class="section-intro">
-          <p class="eyebrow">Technology</p>
-          <h2 id="technology-title">A compact system for bedside testing.</h2>
-          <p>IL-6 is a marker of inflammation. We’re investigating how measuring it closer to the patient could complement clinical assessment in suspected sepsis.</p>
-        </div>
-
-        <div class="workflow">
-          <p class="eyebrow workflow-label">Intended workflow</p>
-          <ol class="workflow-list">
-            <li>
-              <span class="workflow-icon sample-icon" aria-hidden="true"></span>
-              <div><h3>Apply the sample</h3><p>A single-use test cartridge accepts a small blood sample.</p></div>
-            </li>
-            <li>
-              <span class="workflow-icon reader-icon" aria-hidden="true"></span>
-              <div><h3>Run the test</h3><p>A portable, reusable reader measures an optical signal from the test.</p></div>
-            </li>
-            <li>
-              <span class="workflow-icon display-icon" aria-hidden="true"></span>
-              <div><h3>View the result</h3><p>The system is designed to present an IL-6 measurement on the device.</p></div>
-            </li>
+    <section class="reader" id="technology" aria-labelledby="reader-title">
+      <div class="wrap reader-grid">
+        <figure class="device">
+          <img src="assets/reader-concept.webp" width="1536" height="1024" alt="Exterior concept of the compact, enclosed teal and white SepSensor reader" loading="lazy">
+          <figcaption>SepSensor portable reader <span>Exterior concept illustration</span></figcaption>
+        </figure>
+        <div class="reader-story">
+          <p class="kicker"><span></span> The technology</p>
+          <h2 id="reader-title">One reader.<br><em>A fresh test each time.</em></h2>
+          <p class="reader-intro">Our working benchtop reader is the starting point for a portable system. Here’s how we intend a bedside test to work.</p>
+          <ol class="steps">
+            <li><h3>Collect a small blood sample</h3><p>A single-use cartridge holds the sample for each measurement.</p></li>
+            <li><h3>Measure IL-6 with light</h3><p>The reusable reader measures an optical signal from the cartridge to estimate the IL-6 concentration.</p></li>
+            <li><h3>Read a number at the bedside</h3><p>A numerical result would let a clinician compare measurements taken at different times.</p></li>
           </ol>
         </div>
       </div>
     </section>
 
-    <section class="section progress" id="progress" aria-labelledby="progress-title">
-      <div class="wrap split progress-inner">
-        <div class="section-intro">
-          <p class="eyebrow">Progress</p>
-          <h2 id="progress-title">From concept to prototype.</h2>
-          <p>SepSensor started at the SensUs biosensor competition. We’ve since built a research prototype and are working towards evaluating its performance.</p>
-          <div class="next-step">
-            <h3>What we’re working on</h3>
-            <p>Bench testing the prototype and defining the evidence needed for future clinical evaluation.</p>
-          </div>
-          <p class="earlier-support">Earlier programme support includes STAC Scale Cohort 6, Wilson’s Foundry and Infinity G.</p>
+    <section class="section evidence" id="progress" aria-labelledby="evidence-title">
+      <div class="wrap">
+        <div class="evidence-heading">
+          <p class="kicker"><span></span> Research progress · November 2026</p>
+          <h2 id="evidence-title">The reader is built.<br><em>What must it prove?</em></h2>
         </div>
+        <div class="evidence-grid">
+          <figure class="lab-photo"><img src="assets/reference-samples.webp" width="1080" height="720" loading="lazy" alt="Illustrative laboratory scene with reference sample vials"></figure>
+          <div class="research-list">
+            <article><p class="phase">On the bench</p><h3>Can we get the same reading twice?</h3><p>We’ve collected optical measurements with our benchtop prototype and defined the next comparison. The question is how consistently the reader measures the same sample across repeated runs.</p></article>
+            <article><p class="phase">Planned comparison</p><h3>How close is it to a lab measurement?</h3><p>We plan to compare the reader’s IL-6 results with a laboratory reference test across a range of concentrations. That will help establish where its measurements are reliable.</p></article>
+            <article><p class="phase">Future clinical evaluation</p><h3>Can it fit an acute-care shift?</h3><p>With clinicians and point-of-care teams, we want to study who runs the test, when a result is useful and how repeat measurements fit into care. Clinical performance remains to be established.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <ol class="milestones" aria-label="Public milestones">
-          <li>
-            <time datetime="2026-08">Aug 2026</time>
-            <div>
-              <h3>STAC Deep Tech Showcase</h3>
-              <p>Took part in STAC’s Glasgow showcase for companies developing deep tech products.</p>
-              <a href="https://www.linkedin.com/posts/stac-smart-things-accelerator-centre_yesterday-we-hosted-the-stac-deep-tech-showcase-activity-7499095591453450241-f50x">STAC showcase recap</a>
-            </div>
-          </li>
-          <li>
-            <time datetime="2026-06">Jun 2026</time>
-            <div>
-              <h3>£10,000 Wild Card EDGE award</h3>
-              <p>Named a Wild Card winner in Round 27 of Scottish EDGE.</p>
-              <a href="https://www.scottishedge.com/news-database/edge27winners">Scottish EDGE announcement</a>
-            </div>
-          </li>
-          <li>
-            <time datetime="2026-05">May 2026</time>
-            <div>
-              <h3>Converge KickStart</h3>
-              <p>Selected for the 2026 KickStart cohort through the University of Glasgow.</p>
-              <a href="https://www.convergechallenge.com/converge-welcomes-latest-cohort-with-astonishing-breadth-and-depth-of-innovation/">Converge cohort announcement</a>
-            </div>
-          </li>
-        </ol>
+    <section class="support section" aria-labelledby="support-title">
+      <div class="wrap support-grid">
+        <div class="amount">
+          <p class="kicker"><span></span> Venture progress</p>
+          <h2 id="support-title">£45,000</h2>
+          <p>in grant and programme support across Infinity G (£20,000), Wilson’s Foundry (£15,000) and Wild Card EDGE (£10,000).</p>
+        </div>
+        <div class="milestones">
+          <h3>From SensUs to the Scottish deep-tech community</h3>
+          <p>The team came together through the SensUs biosensor competition and went on to join STAC Scale Cohort 6.</p>
+          <ul>
+            <li><time datetime="2026-08">August 2026</time><a href="https://www.linkedin.com/posts/stac-smart-things-accelerator-centre_yesterday-we-hosted-the-stac-deep-tech-showcase-activity-7499095591453450241-f50x">Took part in the STAC Deep Tech Showcase</a></li>
+            <li><time datetime="2026-06">June 2026</time><a href="https://www.scottishedge.com/news-database/edge27winners">Won a Wild Card EDGE award in Round 27</a></li>
+            <li><time datetime="2026-05">May 2026</time><a href="https://www.convergechallenge.com/converge-welcomes-latest-cohort-with-astonishing-breadth-and-depth-of-innovation/">Selected for the Converge KickStart cohort</a></li>
+          </ul>
+        </div>
       </div>
     </section>
 
     <section class="section team" id="team" aria-labelledby="team-title">
-      <div class="wrap split">
-        <div class="section-intro">
-          <p class="eyebrow">Team</p>
-          <h2 id="team-title">Meet the founders.</h2>
-          <p>Working with Tao Xu, Jaswinder Singh and scientific adviser Prof. Julien Reboud.</p>
+      <div class="wrap">
+        <p class="kicker"><span></span> The Glasgow team</p>
+        <h2 id="team-title">Who’s building <em>SepSensor?</em></h2>
+        <div class="people">
+          <article><p class="phase">Co-founder</p><h3>Yazan Haidar</h3><p>Leads assay development and conversations with clinicians about where a near-patient result could help.</p></article>
+          <article><p class="phase">Co-founder</p><h3>Abdullah Alfakhrey</h3><p>Leads reader engineering, software and the integration of the sensing system into a working prototype.</p></article>
         </div>
-        <div class="founders">
-          <article>
-            <h3>Yazan Haidar</h3>
-            <p>Biomedical engineering</p>
-          </article>
-          <article>
-            <h3>Abdullah Alfakhrey</h3>
-            <p>Robotics and AI engineering</p>
-          </article>
-        </div>
+        <p class="team-note">Tao Xu contributes expertise in surface chemistry, Jaswinder Singh in electronics, and Prof. Julien Reboud advises the team on biosensing and point-of-care diagnostics.</p>
       </div>
     </section>
 
     <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap contact-inner">
-        <div>
-          <h2 id="contact-title">Talk to the founders.</h2>
-          <p>We’d like to hear from clinicians, research teams and early-stage investors interested in near-patient testing.</p>
+      <div class="wrap contact-grid">
+        <div><p class="kicker"><span></span> Work with us</p><h2 id="contact-title">Help shape the<br><em>next evaluation.</em></h2></div>
+        <div class="contact-copy"><p>Run an IL-6 reference assay? Work in emergency medicine or point-of-care testing? We’d like to hear how you would evaluate the reader and where a result could fit into your workflow.</p>
+          <div class="actions"><a class="button" href="mailto:yazanbaseem.001@gmail.com?cc=alfakhrey.abdullah@gmail.com&amp;subject=SepSensor%20research%20collaboration">Talk research with us</a><a class="text-link" href="mailto:yazanbaseem.001@gmail.com?cc=alfakhrey.abdullah@gmail.com&amp;subject=SepSensor%20investor%20introduction">Investor enquiries</a></div>
         </div>
-        <a class="button button-primary" href="mailto:yazanbaseem.001@gmail.com?cc=alfakhrey.abdullah@gmail.com&amp;subject=SepSensor%20introduction">Email SepSensor</a>
       </div>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <a class="brand" href="#top" aria-label="SepSensor home">
-        <span class="brand-mark" aria-hidden="true"></span><span>SepSensor</span>
-      </a>
-      <p>Glasgow, Scotland</p>
-      <p>Research prototype. Clinical performance remains to be established.</p>
-    </div>
-  </footer>
+  <footer><div class="wrap footer-inner"><a class="logo" href="#top"><img src="assets/logo.png" alt="SepSensor home" width="1944" height="807"></a><span>Glasgow, Scotland</span><a href="#top">Back to top</a></div></footer>
 </body>
 </html>
