@@ -3,148 +3,435 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f5ee">
-  <title>SepSensor · A bedside blood test for sepsis research</title>
-  <meta name="description" content="Meet the Glasgow team building a portable IL-6 reader for suspected sepsis. Explore the benchtop prototype, its under-30-minute design goal and the evidence still to build.">
+  <meta name="theme-color" content="#f5f7f7">
+  <title>SepSensor · The bedside sepsis test that calibrates itself</title>
+  <meta name="description" content="SepSensor is building a portable reader and single-use cartridge that measures IL-6 from a drop of blood at the bedside, with calibration built into every test. Glasgow, Scotland.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="SepSensor · Can a blood test keep pace with sepsis?">
-  <meta property="og:description" content="A working benchtop reader and a bedside ambition. Follow SepSensor’s research into near-patient IL-6 testing.">
-  <meta property="og:image" content="https://abdullah-alfakhrey.github.io/sepsensor-website/assets/reader-concept.webp">
-  <meta property="og:image:alt" content="Exterior illustration of the SepSensor reader concept">
+  <meta property="og:title" content="SepSensor · The bedside sepsis test that calibrates itself">
+  <meta property="og:description" content="A portable IL-6 reader and self-calibrating cartridge for faster sepsis decisions near the patient.">
+  <meta property="og:image" content="https://abdullah-alfakhrey.github.io/sepsensor-website/assets/img/og.jpg">
+  <meta property="og:image:alt" content="Concept render of the SepSensor reader">
   <meta property="og:url" content="https://abdullah-alfakhrey.github.io/sepsensor-website/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://abdullah-alfakhrey.github.io/sepsensor-website/">
-  <link rel="icon" href="assets/logo.png" type="image/png">
-  <link rel="preload" as="font" type="font/woff" href="assets/type/instrument-serif.woff" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <script src="navigation.js" defer></script>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff" href="assets/type/dm-sans.woff" crossorigin>
+  <link rel="preload" as="image" href="assets/img/reader-hero.webp" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css?v=20261129e">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="main.js?v=20261129e" defer></script>
 </head>
-<body id="top">
+<body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="mast">
-    <div class="wrap mast-inner">
-      <a class="logo" href="#top"><img src="assets/logo.png" alt="SepSensor home" width="1944" height="807"></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" hidden>Menu</button>
-      <nav id="nav" aria-label="Main navigation">
-        <a href="#clinical-need">Clinical need</a><a href="#technology">Technology</a><a href="#progress">Progress</a><a href="#team">Team</a>
+
+  <header class="nav" id="top">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="SepSensor home"><img src="assets/img/logo-dark.png" alt="SepSensor" width="720" height="299"></a>
+      <nav id="menu" class="menu" aria-label="Main">
+        <a href="#problem">Problem</a>
+        <a href="#product">Product</a>
+        <a href="#calibration">Auto-calibration</a>
+        <a href="#progress">Traction</a>
+        <a href="#team">Team</a>
       </nav>
-      <a class="button mast-contact" href="#contact">Get in touch</a>
+      <a class="btn btn-sm nav-cta" href="#contact">Get in touch</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" hidden>
+        <span class="sr-only">Menu</span><span class="bars" aria-hidden="true"></span>
+      </button>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="hero" id="prototype" aria-labelledby="hero-title">
-      <div class="hero-photo">
-        <img src="assets/bedside-conversation.webp" width="1536" height="1024" fetchpriority="high" alt="Illustrative scene of a clinician listening to a patient at the bedside">
-      </div>
-      <div class="wrap hero-inner">
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="kicker"><span></span> Glasgow · Point-of-care research</p>
-          <h1 id="hero-title">Can a blood test<br>keep pace with <em>sepsis?</em></h1>
-          <p class="standfirst">We’re building a bedside test for IL-6, a marker of inflammation. Our goal is to give emergency teams a result in under 30 minutes while they assess a patient.</p>
-          <div class="actions"><a class="button" href="#technology">Meet the reader</a><a class="text-link" href="#progress">Follow our progress</a></div>
+          <p class="pill"><span class="dot" aria-hidden="true"></span>Pre-seed medtech · Glasgow, Scotland</p>
+          <h1 id="hero-title">The bedside sepsis test that <span class="hl">calibrates itself.</span></h1>
+          <p class="lede">SepSensor is a portable reader and single-use cartridge that measures IL-6, an early signal of the body’s response to infection, from a drop of blood. Calibration happens inside every cartridge, so care teams can get a lab-style number near the patient without a lab.</p>
+          <div class="actions">
+            <a class="btn" href="#contact">Partner with us</a>
+            <a class="btn btn-ghost" href="#calibration">Why self-calibration matters <span aria-hidden="true">→</span></a>
+          </div>
+          <dl class="hero-facts">
+            <div><dt>Sample to result</dt><dd>&lt;30<small>min</small></dd><span class="fine">design target</span></div>
+            <div><dt>Result type</dt><dd>IL-6<small>quantitative</small></dd><span class="fine">not just yes / no</span></div>
+            <div><dt>User calibration</dt><dd>0<small>steps</small></dd><span class="fine">built into the cartridge</span></div>
+          </dl>
         </div>
-      </div>
-    </section>
-    <div class="fact-band">
-      <dl class="wrap facts">
-        <div><dt>Sample-to-result design target</dt><dd>Under <em>30</em> minutes</dd></div>
-        <div><dt>First biomarker</dt><dd>Interleukin-6</dd></div>
-        <div><dt>Built in Glasgow</dt><dd>Benchtop prototype</dd></div>
-      </dl>
-    </div>
-
-    <section class="section context" id="clinical-need" aria-labelledby="need-title">
-      <div class="wrap context-grid">
-        <div class="need-title">
-          <p class="kicker"><span></span> The clinical need</p>
-          <h2 id="need-title">What’s changing<br><em>in this patient?</em></h2>
-        </div>
-        <div class="context-text">
-          <p class="lead">Sepsis can develop when the body’s response to infection damages its own organs. Early signs can be hard to distinguish from other illnesses.</p>
-          <p>One clue is interleukin-6 (IL-6), a protein involved in inflammation. Researchers have studied it in emergency patients with suspected infection. An IL-6 concentration is one piece of information to interpret alongside observations, blood tests and the patient’s history.</p>
-          <p>In our interviews, clinicians wanted to know how a patient’s measurements change over time. That’s why we’re designing for repeat testing, so a later result can be compared with the first.</p>
-          <div class="sources"><a href="https://www.who.int/news-room/fact-sheets/detail/sepsis">WHO on sepsis</a><a href="https://pubmed.ncbi.nlm.nih.gov/21892899/">Emergency department IL-6 study</a></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="reader" id="technology" aria-labelledby="reader-title">
-      <div class="wrap reader-grid">
-        <figure class="device">
-          <img src="assets/reader-concept.webp" width="1536" height="1024" alt="Exterior concept of the compact, enclosed teal and white SepSensor reader" loading="lazy">
-          <figcaption>SepSensor portable reader <span>Exterior concept illustration</span></figcaption>
+        <figure class="hero-visual">
+          <div class="studio">
+            <img src="assets/img/reader-hero.webp" width="1400" height="1077" alt="Concept render of the SepSensor reader: a compact white and teal device with a touchscreen prompting the user to add a sample to the cartridge">
+            <div class="chip chip-a" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></svg>Self-calibrating cartridge</div>
+            <div class="chip chip-b" aria-hidden="true"><span class="pulse"></span>IL-6 · quantitative</div>
+          </div>
+          <figcaption>Concept render of the SepSensor reader</figcaption>
         </figure>
-        <div class="reader-story">
-          <p class="kicker"><span></span> The technology</p>
-          <h2 id="reader-title">One reader.<br><em>A fresh test each time.</em></h2>
-          <p class="reader-intro">Our working benchtop reader is the starting point for a portable system. Here’s how we intend a bedside test to work.</p>
-          <ol class="steps">
-            <li><h3>Collect a small blood sample</h3><p>A single-use cartridge holds the sample for each measurement.</p></li>
-            <li><h3>Measure IL-6 with light</h3><p>The reusable reader measures an optical signal from the cartridge to estimate the IL-6 concentration.</p></li>
-            <li><h3>Read a number at the bedside</h3><p>A numerical result would let a clinician compare measurements taken at different times.</p></li>
+      </div>
+    </section>
+
+    <!-- SUPPORT STRIP -->
+    <section class="backers" aria-label="Programmes and funders">
+      <div class="wrap backers-inner">
+        <p>Backed by programmes across Scotland’s deep-tech ecosystem</p>
+        <ul>
+          <li>University of Glasgow <span>Infinity G</span></li>
+          <li>Scottish <span>EDGE</span></li>
+          <li>Converge <span>KickStart</span></li>
+          <li>STAC <span>Scale</span></li>
+          <li>Wilson’s <span>Foundry</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROBLEM -->
+    <section class="section" id="problem" aria-labelledby="problem-title">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">The problem</p>
+          <h2 id="problem-title">In sepsis, hours matter. <span class="muted">The best numbers still come from the lab.</span></h2>
+        </div>
+        <div class="stats">
+          <article class="stat reveal">
+            <p class="stat-num">11M</p>
+            <p class="stat-label">deaths worldwide each year are linked to sepsis.</p>
+            <a class="src" href="https://doi.org/10.1016/S0140-6736(19)32989-7">Rudd et al., The Lancet, 2020</a>
+          </article>
+          <article class="stat reveal">
+            <p class="stat-num">~5<small>/hour</small></p>
+            <p class="stat-label">people in the UK die from sepsis, around 48,000 a year.</p>
+            <a class="src" href="https://sepsistrust.org/about/about-sepsis/">UK Sepsis Trust</a>
+          </article>
+          <article class="stat stat-alert reveal">
+            <p class="stat-num">7.6%</p>
+            <p class="stat-label">lower survival for each hour that effective antibiotics are delayed in septic shock.</p>
+            <a class="src" href="https://pubmed.ncbi.nlm.nih.gov/16625125/">Kumar et al., Crit Care Med, 2006</a>
+          </article>
+        </div>
+
+        <div class="gap reveal">
+          <div class="gap-copy">
+            <h3>The test exists. It’s just in the wrong place.</h3>
+            <p>IL-6 rises early in the inflammatory response, so clinicians already use it to judge risk. But today they face a trade-off.</p>
+          </div>
+          <ol class="tradeoff">
+            <li><span class="t-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 006.2 21.5h11.6a2 2 0 001.7-3L14 9V3"/></svg></span>
+              <div><h4>Central-lab analysers</h4><p>Accurate and quantitative, but samples travel, queue and need trained staff. Results can take hours.</p></div></li>
+            <li><span class="t-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 17h6"/><path d="M12 7v5M9.5 9.5h5"/></svg></span>
+              <div><h4>Premium point-of-care platforms</h4><p>Fast and nurse-friendly, but rely on expensive precision-calibrated hardware.</p></div></li>
+            <li><span class="t-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="8" y="2.5" width="8" height="19" rx="2"/><path d="M10.5 9h3M10.5 13h3"/></svg></span>
+              <div><h4>Rapid strip tests</h4><p>Cheap and simple, but a yes / no answer can’t show whether a patient is getting better or worse.</p></div></li>
           </ol>
         </div>
       </div>
     </section>
 
-    <section class="section evidence" id="progress" aria-labelledby="evidence-title">
+    <!-- PRODUCT -->
+    <section class="section section-tint" id="product" aria-labelledby="product-title">
       <div class="wrap">
-        <div class="evidence-heading">
-          <p class="kicker"><span></span> Research progress · November 2026</p>
-          <h2 id="evidence-title">The reader is built.<br><em>What must it prove?</em></h2>
+        <div class="head head-split">
+          <div>
+            <p class="eyebrow">The product</p>
+            <h2 id="product-title">Two parts. Four steps. <span class="muted">One number that guides the next decision.</span></h2>
+          </div>
+          <p class="head-note">A reusable reader and a single-use cartridge, designed for emergency departments, acute medicine and intensive care, where decisions can’t wait for the lab.</p>
         </div>
-        <div class="evidence-grid">
-          <figure class="lab-photo"><img src="assets/reference-samples.webp" width="1080" height="720" loading="lazy" alt="Illustrative laboratory scene with reference sample vials"></figure>
-          <div class="research-list">
-            <article><p class="phase">On the bench</p><h3>Can we get the same reading twice?</h3><p>We’ve collected optical measurements with our benchtop prototype and defined the next comparison. The question is how consistently the reader measures the same sample across repeated runs.</p></article>
-            <article><p class="phase">Planned comparison</p><h3>How close is it to a lab measurement?</h3><p>We plan to compare the reader’s IL-6 results with a laboratory reference test across a range of concentrations. That will help establish where its measurements are reliable.</p></article>
-            <article><p class="phase">Future clinical evaluation</p><h3>Can it fit an acute-care shift?</h3><p>With clinicians and point-of-care teams, we want to study who runs the test, when a result is useful and how repeat measurements fit into care. Clinical performance remains to be established.</p></article>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <div class="step-img studio"><img src="assets/img/step-sample.webp" width="820" height="820" loading="lazy" alt="A pipette adds a drop of blood to the single-use IL-6 cartridge"></div>
+            <span class="step-n">01</span>
+            <h3>Add a drop</h3>
+            <p>A small blood sample goes onto the sealed, single-use IL-6 cartridge.</p>
+          </li>
+          <li class="step reveal">
+            <div class="step-img studio"><img src="assets/img/step-insert.webp" width="1000" height="932" loading="lazy" alt="The cartridge slides into the slot at the front of the reader"></div>
+            <span class="step-n">02</span>
+            <h3>Insert</h3>
+            <p>Slide it into the reader. No reagents to mix, no settings to choose.</p>
+          </li>
+          <li class="step step-key reveal">
+            <div class="step-img studio"><img src="assets/img/step-calibrate.webp" width="992" height="992" loading="lazy" alt="The reader screen shows a progress ring labelled Autocalibrating"></div>
+            <span class="step-n">03</span>
+            <h3>Auto-calibrate &amp; measure</h3>
+            <p>The cartridge calibrates the measurement automatically while the test runs.</p>
+          </li>
+          <li class="step reveal">
+            <div class="step-img studio"><img src="assets/img/step-result.webp" width="992" height="992" loading="lazy" alt="Concept results screen on the reader showing IL-6 based risk and trend panels"></div>
+            <span class="step-n">04</span>
+            <h3>Read the result</h3>
+            <p>A quantitative IL-6 value, so a repeat test can show which way a patient is heading.</p>
+          </li>
+        </ol>
+
+        <div class="parts">
+          <article class="part reveal">
+            <div class="part-copy">
+              <p class="tag">Reusable</p>
+              <h3>The reader</h3>
+              <ul class="ticks">
+                <li>Compact, portable and touchscreen-driven</li>
+                <li>Optical measurement with on-device image analysis</li>
+                <li>Designed around low-cost, standard components</li>
+                <li>Secure result export to hospital systems (planned)</li>
+              </ul>
+            </div>
+            <div class="part-img studio"><img src="assets/img/reader-side.webp" width="836" height="716" loading="lazy" alt="Concept render of the SepSensor reader showing the SepSensor logo on its screen"></div>
+          </article>
+          <article class="part reveal">
+            <div class="part-copy">
+              <p class="tag">Single-use</p>
+              <h3>The cartridge</h3>
+              <ul class="ticks">
+                <li>Sealed microfluidic cartridge that runs the assay</li>
+                <li>Calibration built in, so every test checks itself</li>
+                <li>IL-6 first, with more biomarkers on the roadmap</li>
+                <li>Barcoded for traceability</li>
+              </ul>
+            </div>
+            <div class="part-img studio"><img src="assets/img/cartridge.webp" width="1200" height="900" loading="lazy" alt="Concept render of the single-use SepSensor IL-6 cartridge"></div>
+          </article>
+        </div>
+        <p class="fineprint">Product images are concept renders of the intended design.</p>
+      </div>
+    </section>
+
+    <!-- AUTO-CALIBRATION -->
+    <section class="section dark" id="calibration" aria-labelledby="cal-title">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="head head-split">
+          <div>
+            <p class="eyebrow eyebrow-light">Our core innovation</p>
+            <h2 id="cal-title">Calibration isn’t a step. <span class="hl-light">It’s built into every cartridge.</span></h2>
+          </div>
+          <p class="head-note">Quantitative immunoassays usually depend on calibrated analysers, control runs and trained staff. SepSensor turns this around: <strong>the cartridge calibrates the reader at the moment of measurement</strong>, rather than the reader having to be calibrated for the cartridge.</p>
+        </div>
+
+        <div class="demo reveal" id="demo">
+          <div class="demo-top">
+            <div>
+              <h3 class="demo-title">Same sample. Twelve tests. Real-world conditions.</h3>
+              <p class="demo-sub">Switch sources of variation on and off to see their effect on the reported IL-6 value.</p>
+            </div>
+            <div class="toggles" role="group" aria-label="Sources of variation">
+              <button type="button" class="toggle" data-src="lot" aria-pressed="true"><span class="sw" aria-hidden="true"></span>Cartridge batch</button>
+              <button type="button" class="toggle" data-src="temp" aria-pressed="true"><span class="sw" aria-hidden="true"></span>Temperature</button>
+              <button type="button" class="toggle" data-src="light" aria-pressed="true"><span class="sw" aria-hidden="true"></span>Optical drift</button>
+              <button type="button" class="toggle" data-src="handling" aria-pressed="true"><span class="sw" aria-hidden="true"></span>Handling &amp; timing</button>
+            </div>
+          </div>
+
+          <div class="demo-body">
+            <div class="chart-card">
+              <div class="legend" aria-hidden="true">
+                <span><i class="key key-raw"></i>Without calibration</span>
+                <span><i class="key key-cal"></i>With SepSensor auto-calibration</span>
+                <span><i class="key key-true"></i>True value</span>
+              </div>
+              <div class="chart" id="chart">
+                <noscript><p class="noscript">Turn on JavaScript to explore the interactive illustration. Without calibration, the same sample reads anywhere from about 70% to 135% of its true value across twelve tests; with auto-calibration, readings stay within a few per cent.</p></noscript>
+              </div>
+              <div class="tooltip" id="tooltip" hidden></div>
+              <details class="table-view">
+                <summary>Show data table</summary>
+                <table id="chart-table"><caption class="sr-only">Reported IL-6 as a percentage of the true value for twelve repeat tests</caption></table>
+              </details>
+            </div>
+            <div class="readout">
+              <div class="read read-raw">
+                <p class="read-label"><i class="key key-raw" aria-hidden="true"></i>Without calibration</p>
+                <p class="read-val"><span id="cv-raw">–</span><small>% spread</small></p>
+                <p class="read-note">Same sample, different answers. A trend becomes noise.</p>
+              </div>
+              <div class="read read-cal">
+                <p class="read-label"><i class="key key-cal" aria-hidden="true"></i>With auto-calibration</p>
+                <p class="read-val"><span id="cv-cal">–</span><small>% spread</small></p>
+                <p class="read-note">Variation is corrected inside each test, so results line up.</p>
+              </div>
+              <p class="read-foot">Spread = coefficient of variation across the twelve tests. <strong>Illustrative simulation</strong> to explain the principle; not measured device performance.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="benefits">
+          <article class="benefit reveal">
+            <span class="b-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/><path d="M10 12l1.5 1.5L14.5 10"/></svg></span>
+            <h3>No calibration routine</h3>
+            <p>No calibrators, control runs or lab technician. A nurse inserts the cartridge and the test takes care of itself.</p>
+          </article>
+          <article class="benefit reveal">
+            <span class="b-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+            <h3>A quality check in every test</h3>
+            <p>Each cartridge carries its own internal check, designed to flag a faulty test rather than report a wrong number.</p>
+          </article>
+          <article class="benefit reveal">
+            <span class="b-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17l5-5 4 4 7-8"/><path d="M15 8h5v5"/></svg></span>
+            <h3>Results you can trend</h3>
+            <p>Readings stay consistent across cartridge batches, readers and conditions, so a patient’s third test can be compared with their first.</p>
+          </article>
+          <article class="benefit reveal">
+            <span class="b-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9v6M17.5 9v6"/></svg></span>
+            <h3>Affordable hardware</h3>
+            <p>Because the cartridge corrects for variation, the reader doesn’t need expensive precision optics. That keeps routine testing within reach.</p>
+          </article>
+        </div>
+        <p class="nda"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>The calibration method is proprietary. Technical detail is available to partners and investors under NDA.</p>
+      </div>
+    </section>
+
+    <!-- POSITIONING -->
+    <section class="section" id="market" aria-labelledby="market-title">
+      <div class="wrap">
+        <div class="head head-split">
+          <div>
+            <p class="eyebrow">Where we fit</p>
+            <h2 id="market-title">Built for the gap between the lab and the bedside.</h2>
+          </div>
+          <p class="head-note">Hospitals shouldn’t have to choose between a precise number, a fast answer and an affordable test. SepSensor is designed to deliver all three.</p>
+        </div>
+        <div class="compare reveal" role="region" aria-label="Comparison of sepsis testing approaches" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col"><span class="sr-only">Approach</span></th>
+                <th scope="col"><span class="lg">Quantitative result</span><span class="sm">Precise number</span></th>
+                <th scope="col"><span class="lg">Near the patient</span><span class="sm">Near patient</span></th>
+                <th scope="col"><span class="lg">Nurse can run it</span><span class="sm">Nurse-run</span></th>
+                <th scope="col"><span class="lg">Low system cost</span><span class="sm">Low cost</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Central-lab analysers</th><td class="y">Yes</td><td class="n">No</td><td class="n">No</td><td class="n">No</td></tr>
+              <tr><th scope="row">Premium point-of-care platforms</th><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="n">No</td></tr>
+              <tr><th scope="row">Rapid strip tests</th><td class="n">No</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+              <tr class="us"><th scope="row"><img src="assets/img/logo-dark.png" alt="SepSensor" width="720" height="299"><span class="us-note">design targets</span></th><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="model">
+          <article class="reveal"><p class="tag">Who it’s for</p><h3>Acute care first</h3><p>Emergency departments, acute medical units and intensive care, where time-to-antibiotics targets apply. Later: ambulance, out-of-hours care and resource-limited settings.</p></article>
+          <article class="reveal"><p class="tag">Business model</p><h3>Reader + cartridges</h3><p>A low upfront reader subscription with recurring revenue from every single-use cartridge.</p></article>
+          <article class="reveal"><p class="tag">Platform</p><h3>Beyond IL-6</h3><p>The same self-calibrating approach can extend to further inflammatory biomarkers and connected interpretation tools.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRACTION -->
+    <section class="section section-tint" id="progress" aria-labelledby="progress-title">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Traction</p>
+          <h2 id="progress-title">A working prototype and <span class="hl">£45k</span> in non-dilutive funding.</h2>
+        </div>
+
+        <dl class="kpis">
+          <div class="reveal"><dt>Grant funding secured</dt><dd>£45k</dd></div>
+          <div class="reveal"><dt>Accelerator &amp; venture programmes</dt><dd>5</dd></div>
+          <div class="reveal"><dt>Working benchtop reader</dt><dd>1</dd></div>
+          <div class="reveal"><dt>Consultant clinical advisers</dt><dd>ICU &amp; A&amp;E</dd></div>
+        </dl>
+
+        <div class="traction">
+          <ol class="timeline reveal" aria-label="Milestones">
+            <li><time>Origin</time><p>The team forms around a self-calibrating IL-6 sensor at the <strong>SensUs</strong> international biosensor competition.</p></li>
+            <li><time datetime="2024-10">Oct 2024</time><p><strong>Infinity G</strong> programme, University of Glasgow. <span class="amt">£20k grant</span></p></li>
+            <li><time datetime="2025">2025</time><p><strong>Wilson’s Foundry</strong> studio programme. <span class="amt">£15k grant</span></p></li>
+            <li><time datetime="2025">2025</time><p>Joined <strong>STAC Scale</strong>, Cohort 6, with lab and office access in Glasgow.</p></li>
+            <li><time datetime="2026-05">May 2026</time><p><a href="https://www.convergechallenge.com/converge-welcomes-latest-cohort-with-astonishing-breadth-and-depth-of-innovation/">Selected for the <strong>Converge KickStart</strong> cohort</a>.</p></li>
+            <li><time datetime="2026-06">Jun 2026</time><p><a href="https://www.scottishedge.com/news-database/edge27winners">Won a <strong>Wild Card EDGE</strong> award</a>, Scottish EDGE Round 27. <span class="amt">£10k grant</span></p></li>
+            <li><time datetime="2026-08">Aug 2026</time><p><a href="https://www.linkedin.com/posts/stac-smart-things-accelerator-centre_yesterday-we-hosted-the-stac-deep-tech-showcase-activity-7499095591453450241-f50x">Presented at the <strong>STAC Deep Tech Showcase</strong></a>.</p></li>
+            <li class="now"><time>Now</time><p>Benchtop reader capturing optical measurements; preparing analytical validation with commercial lab partners.</p></li>
+          </ol>
+          <figure class="proto reveal">
+            <div class="proto-img"><img src="assets/img/prototype-shell.webp" width="595" height="900" loading="lazy" alt="Photo of the SepSensor benchtop prototype reader in its white and black 3D-printed housing"></div>
+            <figcaption><strong>Built, not just rendered.</strong> Our benchtop reader in its prototype housing, Glasgow 2026.</figcaption>
+          </figure>
+        </div>
+
+        <div class="roadmap">
+          <div class="roadmap-head">
+            <h3>Next 12 months</h3>
+            <p>The milestones our pre-seed round is designed to unlock.</p>
+          </div>
+          <ol>
+            <li class="reveal"><span class="rm-n">1</span><h4>Analytical validation</h4><p>Benchmark the assay against a laboratory reference IL-6 method across the clinical range, and stress-test auto-calibration against real variation.</p></li>
+            <li class="reveal"><span class="rm-n">2</span><h4>Usability study</h4><p>Formative testing with A&amp;E clinicians, nurses and point-of-care testing teams to refine the workflow and interface.</p></li>
+            <li class="reveal"><span class="rm-n">3</span><h4>IP &amp; quality system</h4><p>Protect the core innovation and stand up an ISO 13485 quality management system from day one.</p></li>
+            <li class="reveal"><span class="rm-n">4</span><h4>Pilot feasibility</h4><p>A first feasibility study at a Glasgow pilot site and early dialogue with regulators.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="section" id="team" aria-labelledby="team-title">
+      <div class="wrap">
+        <div class="head head-split">
+          <div>
+            <p class="eyebrow">Team</p>
+            <h2 id="team-title">Engineers, scientists and clinicians, <span class="muted">building in Glasgow.</span></h2>
+          </div>
+          <p class="head-note">A multidisciplinary team spanning biomedical engineering, AI and robotics, assay chemistry and electronics, with clinical advisers in intensive care and emergency medicine.</p>
+        </div>
+        <div class="people">
+          <article class="person person-lead reveal"><span class="avatar" aria-hidden="true">YH</span><div><h3>Yazan Haidar</h3><p class="role">Co-founder · Clinical &amp; commercial</p><p>Biomedical engineer. Leads clinical positioning, commercial strategy and fundraising.</p></div></article>
+          <article class="person person-lead reveal"><span class="avatar" aria-hidden="true">AA</span><div><h3>Abdullah AlFakhrey</h3><p class="role">Co-founder · Engineering &amp; AI</p><p>AI and robotics engineer. Leads reader software, image analysis, operations and funding.</p></div></article>
+          <article class="person reveal"><span class="avatar" aria-hidden="true">TX</span><div><h3>Tao Xu</h3><p class="role">Assay development</p><p>Leads the biological assay and surface chemistry behind the cartridge.</p></div></article>
+          <article class="person reveal"><span class="avatar" aria-hidden="true">JS</span><div><h3>Jaswinder Singh</h3><p class="role">Electronics &amp; hardware</p><p>Leads the reader’s electronics and hardware development.</p></div></article>
+          <article class="person person-adv reveal"><span class="avatar" aria-hidden="true">JR</span><div><h3>Prof. Julien Reboud</h3><p class="role">Adviser</p><p>Diagnostics researcher and medtech founder. Advises on biosensing and point-of-care diagnostics.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact-card">
+          <div class="contact-head">
+            <p class="eyebrow eyebrow-light">Work with us</p>
+            <h2 id="contact-title">Help us bring a precise sepsis test to the bedside.</h2>
+          </div>
+          <div class="paths">
+            <a class="path" href="mailto:yazanbaseem.001@gmail.com?cc=alfakhrey.abdullah@gmail.com&amp;subject=SepSensor%20investor%20introduction">
+              <p class="tag">Investors</p>
+              <h3>Join our pre-seed round</h3>
+              <p>Ask for our deck and data room.</p>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="path" href="mailto:yazanbaseem.001@gmail.com?cc=alfakhrey.abdullah@gmail.com&amp;subject=SepSensor%20clinical%20collaboration">
+              <p class="tag">Clinicians &amp; hospitals</p>
+              <h3>Shape the pilot</h3>
+              <p>Take part in our usability study or host a feasibility site.</p>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="path" href="mailto:yazanbaseem.001@gmail.com?cc=alfakhrey.abdullah@gmail.com&amp;subject=SepSensor%20partnership">
+              <p class="tag">Lab &amp; industry partners</p>
+              <h3>Build it with us</h3>
+              <p>Reference assays, reagents, manufacturing and distribution.</p>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
           </div>
         </div>
       </div>
     </section>
-
-    <section class="support section" aria-labelledby="support-title">
-      <div class="wrap support-grid">
-        <div class="amount">
-          <p class="kicker"><span></span> Venture progress</p>
-          <h2 id="support-title">£45,000</h2>
-          <p>in grant and programme support across Infinity G (£20,000), Wilson’s Foundry (£15,000) and Wild Card EDGE (£10,000).</p>
-        </div>
-        <div class="milestones">
-          <h3>From SensUs to the Scottish deep-tech community</h3>
-          <p>The team came together through the SensUs biosensor competition and went on to join STAC Scale Cohort 6.</p>
-          <ul>
-            <li><time datetime="2026-08">August 2026</time><a href="https://www.linkedin.com/posts/stac-smart-things-accelerator-centre_yesterday-we-hosted-the-stac-deep-tech-showcase-activity-7499095591453450241-f50x">Took part in the STAC Deep Tech Showcase</a></li>
-            <li><time datetime="2026-06">June 2026</time><a href="https://www.scottishedge.com/news-database/edge27winners">Won a Wild Card EDGE award in Round 27</a></li>
-            <li><time datetime="2026-05">May 2026</time><a href="https://www.convergechallenge.com/converge-welcomes-latest-cohort-with-astonishing-breadth-and-depth-of-innovation/">Selected for the Converge KickStart cohort</a></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="section team" id="team" aria-labelledby="team-title">
-      <div class="wrap">
-        <p class="kicker"><span></span> The Glasgow team</p>
-        <h2 id="team-title">Who’s building <em>SepSensor?</em></h2>
-        <div class="people">
-          <article><p class="phase">Co-founder</p><h3>Yazan Haidar</h3><p>Leads assay development and conversations with clinicians about where a near-patient result could help.</p></article>
-          <article><p class="phase">Co-founder</p><h3>Abdullah Alfakhrey</h3><p>Leads reader engineering, software and the integration of the sensing system into a working prototype.</p></article>
-        </div>
-        <p class="team-note">Tao Xu contributes expertise in surface chemistry, Jaswinder Singh in electronics, and Prof. Julien Reboud advises the team on biosensing and point-of-care diagnostics.</p>
-      </div>
-    </section>
-
-    <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap contact-grid">
-        <div><p class="kicker"><span></span> Work with us</p><h2 id="contact-title">Help shape the<br><em>next evaluation.</em></h2></div>
-        <div class="contact-copy"><p>Run an IL-6 reference assay? Work in emergency medicine or point-of-care testing? We’d like to hear how you would evaluate the reader and where a result could fit into your workflow.</p>
-          <div class="actions"><a class="button" href="mailto:yazanbaseem.001@gmail.com?cc=alfakhrey.abdullah@gmail.com&amp;subject=SepSensor%20research%20collaboration">Talk research with us</a><a class="text-link" href="mailto:yazanbaseem.001@gmail.com?cc=alfakhrey.abdullah@gmail.com&amp;subject=SepSensor%20investor%20introduction">Investor enquiries</a></div>
-        </div>
-      </div>
-    </section>
   </main>
-  <footer><div class="wrap footer-inner"><a class="logo" href="#top"><img src="assets/logo.png" alt="SepSensor home" width="1944" height="807"></a><span>Glasgow, Scotland</span><a href="#top">Back to top</a></div></footer>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="#top" aria-label="Back to top"><img src="assets/img/logo-dark.png" alt="SepSensor" width="720" height="299"></a>
+        <p class="foot-loc">Glasgow, Scotland</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="#problem">Problem</a><a href="#product">Product</a><a href="#calibration">Auto-calibration</a><a href="#progress">Traction</a><a href="#team">Team</a><a href="#contact">Contact</a>
+      </nav>
+      <p class="disclaimer">SepSensor is in development and is not available for clinical use. Times and performance figures are design targets, not validated claims. Product images are concept renders. © 2026 SepSensor.</p>
+    </div>
+  </footer>
 </body>
 </html>
